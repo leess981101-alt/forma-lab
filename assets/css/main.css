@@ -349,6 +349,67 @@ p {
   font-size: 15px;
 }
 
+/* Real Physical Prototype Showcase */
+section.artifact {
+  max-width: 1620px;
+  margin: 12px auto 0;
+  padding: 28px 6vw 4px;
+  display: grid;
+  grid-template-columns: minmax(220px, 340px) 1fr;
+  gap: 3.5vw;
+  align-items: center;
+}
+
+.artifact-media {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0b1c2a;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+}
+
+.artifact-media img {
+  width: 100%;
+  height: clamp(220px, 24vw, 340px);
+  object-fit: cover;
+  object-position: center 54%;
+  display: block;
+}
+
+.artifact-copy small {
+  color: var(--accent);
+  font-weight: bold;
+  letter-spacing: .12em;
+}
+
+.artifact-copy h2 {
+  font-size: clamp(24px, 2.3vw, 42px);
+  letter-spacing: -.04em;
+  margin: 8px 0 12px;
+}
+
+.artifact-copy p {
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.artifact-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 16px;
+  font: 12px monospace;
+  color: var(--accent);
+}
+
+.artifact-meta span {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(128, 246, 217, 0.06);
+}
+
 /* Shared μ² Playground stage */
 .stage {
   position: relative;
@@ -668,6 +729,17 @@ noscript p {
   .menu .all {
     font-size: 14px;
     padding: 13px 16px;
+  }
+  section.artifact {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px 6vw 0;
+  }
+  .artifact-media img {
+    height: 260px;
+  }
+  .artifact-copy h2 {
+    font-size: 24px;
   }
   .stage {
     margin: 24px 6vw 8px;
