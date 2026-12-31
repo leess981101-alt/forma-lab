@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shanshan Li · Forma Lab</title>
+  <link rel="stylesheet" href="./assets/css/main.css">
+</head>
+<body>
+  <header>
+    <strong><i>μ²</i> Studio</strong>
+    <small>SOLID IN SCIENCE. PRECISION IN DESIGN.</small>
+    <nav>
+      <button id="film" type="button"><i>▷</i> Play Film</button>
+      <button id="lang" type="button">中文</button>
+    </nav>
+  </header>
+
+  <noscript>
+    <p>Interactive spectrum and 3D demos require JavaScript. Static project pages remain accessible below.</p>
+  </noscript>
+
+  <main id="pair">
+    <div class="identity panel">
+      <span class="emblem-fallback" aria-hidden="true">μ²</span>
+      <small>FORMA LAB</small>
+      <h1><button type="button" data-go="forma:">Shanshan Li<i>.</i></button></h1>
+      <p data-cn="微纳机器人与光纤传感">Microrobotics &amp; Photonics</p>
+    </div>
+
+    <div id="duet">
+      <div class="panel">
+        <div class="scope">
+          <!-- Static optical spectrum fallback ensures hero is never black if canvas/animation fails -->
+          <svg class="scope-fallback" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <pattern id="optic-grid" width="34" height="34" patternUnits="userSpaceOnUse">
+                <path d="M 34 0 L 0 0 0 34" fill="none" stroke="#a1e1ef" stroke-opacity="0.12" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="600" height="240" fill="#0b1f2d"/>
+            <rect width="600" height="240" fill="url(#optic-grid)"/>
+            <path d="M0 135 Q30 70 60 135 T120 135 T180 135 T240 135 T300 135 T360 135 T420 135 T480 135 T540 135 T600 135" fill="none" stroke="#487890" stroke-width="1.5"/>
+            <path d="M0 135 Q30 62 60 135 T120 135 T180 135 T240 135 T300 135 T360 135 T420 135 T480 135 T540 135 T600 135" fill="none" stroke="#7bffe0" stroke-width="2.5" transform="translate(18,0)"/>
+            <circle cx="318" cy="135" r="4" fill="#ffffff"/>
+          </svg>
+          <canvas tabindex="0" id="optic" aria-label="Drag to change optical phase"></canvas>
+          <small>OPTICAL SHIFT · SIMULATED</small>
+        </div>
+        <div class="caption">
+          <h2><button type="button" id="title0">PhotonSense ↗</button></h2>
+          <small>LIVE DEMO · SIM</small>
+        </div>
+        <p class="hint" id="hint0">Drag the spectrum to shift the optical interference phase.</p>
+      </div>
+    </div>
+
+    <div class="menu panel" id="menu0">
+      <!-- Fallback static links when JS is disabled -->
+      <a class="row" href="./projects/forma-lab/index.html#fibersense"><b>PhotonSense</b><span>Optical fiber-tip force sensing (simulated)</span><small>Sim</small><i>→</i></a>
+      <a class="row" href="./projects/airway-robotics/index.html"><b>Airway Robotics</b><span>Preclinical airway sampling &amp; retrieval</span><small>Preclinical</small><i>→</i></a>
+      <a class="row" href="./projects/forma-lab/index.html#lattice"><b>MicroForge</b><span>Parametric 3D micro-lattice generator</span><small>Sim</small><i>→</i></a>
+      <a class="row" href="./projects/forma-lab/index.html#flux-lab"><b>Field Studio</b><span>Rotating magnetic field model</span><small>Sim</small><i>→</i></a>
+      <a class="row" href="./projects/forma-lab/index.html#scale-atlas"><b>Scale Atlas</b><span>Multi-scale overview</span><small>Sim</small><i>→</i></a>
+      <a class="all" href="./projects/forma-lab/index.html">Explore Forma Lab<span>→</span></a>
+    </div>
+  </main>
+
+  <div class="stage">
+    <div>
+      <small>FORMA LAB · SIMULATED SIGNAL</small>
+      <h2>μ² Playground</h2>
+      <p data-cn="调节模拟载荷与频率，观察物理响应（模拟信号，未连接实际传感器）。">Explore how simulated periodic loads modulate surface waves (simulated signal, no live hardware).</p>
+    </div>
+    <div class="quote" data-cn="从微纳传感到交互式物理建模。">From micron-scale sensing<br>to interactive simulation.</div>
+    <button class="btn" type="button" data-p data-cn="进入交互实验　↗">Launch Playground　↗</button>
+  </div>
+
+  <footer>
+    <a href="https://github.com/leess981101-alt" target="_blank" rel="noopener">Shanshan Li · GitHub ↗</a>
+    <span>Forma Lab · Shenzhen</span>
+  </footer>
+
+  <!-- 22s Solid to Liquid Film Modal -->
+  <dialog id="cinema" aria-label="Solid to Liquid Film">
+    <div class="bar">
+      <button id="exitFilm" type="button">← Forma Lab</button>
+      <b>Solid to Liquid</b>
+      <button id="full" type="button">Full screen</button>
+    </div>
+    <video preload="metadata" playsinline controls></video>
+  </dialog>
+
+  <!-- Project & Interactive Simulation Modal -->
+  <dialog aria-label="Forma Lab Workspace">
+    <div class="bar">
+      <button id="back" type="button">← Back Home</button>
+      <b id="title"></b>
+      <button id="swap" type="button"></button>
+    </div>
+    <iframe title="Forma Lab Project" allowfullscreen></iframe>
+
+    <section id="voy" hidden>
+      <small>FORMA LAB　/　3D SIMULATION</small>
+      <h2>MicroVoyager</h2>
+      <p>拖动旋转气道，选择发光的目标支路。用抽象光点模拟导航与回收，图中不展示真实机器人结构。</p>
+      <div class="toolbar">
+        <div class="actions" id="targets">
+          <button type="button">左外支</button>
+          <button type="button">左内支</button>
+          <button type="button">右外支</button>
+        </div>
+        <div class="actions" id="modes">
+          <button type="button">立体</button>
+          <button type="button">CT 示意</button>
+          <button type="button">DSA 示意</button>
+        </div>
+      </div>
+      <canvas id="tree" aria-label="三维气道教学模型"></canvas>
+      <div class="toolbar">
+        <div class="actions">
+          <button class="primary" id="move" type="button">开始导航</button>
+          <button id="reset" type="button">复位</button>
+        </div>
+        <small id="state" aria-live="polite"></small>
+      </div>
+      <p>场景为简化教学模型，影像模式为视觉示意。真实项目在兔和猪中开展临床前研究。</p>
+      <button type="button" data-go="airway:" class="all">查看研究流程与影像分工 ↗</button>
+    </section>
+
+    <section id="lab" hidden>
+      <small>FORMA LAB　/　SIMULATED SIGNAL CONCEPT</small>
+      <h2>From signal to surface.</h2>
+      <p>把模拟周期载荷转成水波。载荷越大，波纹越明显。频率越高，波峰越密。拖动水面可以加入第二个波源。</p>
+      <div class="toolbar">
+        <div class="actions" id="presets">
+          <button type="button">轻触</button>
+          <button type="button">强波</button>
+          <button type="button">密集波纹</button>
+        </div>
+        <div class="actions">
+          <button id="pause" type="button">暂停</button>
+          <button id="restore" type="button">复位</button>
+        </div>
+      </div>
+      <canvas id="signal"></canvas>
+      <canvas id="pool" aria-label="周期模拟信号驱动的水面示意"></canvas>
+      <div class="sliders">
+        <label>模拟载荷幅值 <output></output><input type="range" min="0" max="20" step=".5" value="12"></label>
+        <label>模拟频率 <output></output><input type="range" min=".2" max="3" step=".1" value="1.2"></label>
+        <label>波纹衰减 <output></output><input type="range" min="0" max="100" value="35"></label>
+      </div>
+      <p>概念原型 · 上方为模拟正弦信号，下方为视觉映射，未连接实际传感器。<br>李姗姗 · Forma Lab · 传感与建模方向</p>
+    </section>
+  </dialog>
+
+  <script src="./assets/js/links.js"></script>
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>
